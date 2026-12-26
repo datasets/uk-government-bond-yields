@@ -1,0 +1,627 @@
+{
+  "name": "uk-government-bond-yields",
+  "title": "UK Government Bond (Gilt) Yields, Daily",
+  "description": "The UK's 10-year borrowing cost reached 5.43% on 8 October 2026, the highest since July 2007. In August 2020 it was 0.12%. Gilt yields for 5, 10 and 20 years, yields above inflation and expected inflation, every working day since 1982.",
+  "keywords": [
+    "gilt yields",
+    "UK government bond yields",
+    "10-year gilt",
+    "UK 10 year bond yield",
+    "index-linked gilts",
+    "real yields",
+    "breakeven inflation UK",
+    "mini-budget"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank of England Database: Yields",
+      "path": "https://www.bankofengland.co.uk/statistics/details/further-details-about-yields-data"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 24,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "UK government bond yields by day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Working day."
+          },
+          {
+            "name": "yield_5_year",
+            "type": "number",
+            "description": "Yield on a 5-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From December 1993."
+          },
+          {
+            "name": "yield_10_year",
+            "type": "number",
+            "description": "Yield on a 10-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From November 1993."
+          },
+          {
+            "name": "yield_20_year",
+            "type": "number",
+            "description": "Yield on a 20-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From January 2000."
+          },
+          {
+            "name": "zero_coupon_yield_5_year",
+            "type": "number",
+            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1982."
+          },
+          {
+            "name": "zero_coupon_yield_10_year",
+            "type": "number",
+            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1982."
+          },
+          {
+            "name": "zero_coupon_yield_20_year",
+            "type": "number",
+            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1992."
+          },
+          {
+            "name": "real_yield_5_year",
+            "type": "number",
+            "description": "Yield above inflation over 5 years, from bonds that rise with the retail prices index (RPI), % a year. From 1985."
+          },
+          {
+            "name": "real_yield_10_year",
+            "type": "number",
+            "description": "Yield above inflation over 10 years, from bonds that rise with the retail prices index (RPI), % a year. From 1985."
+          },
+          {
+            "name": "real_yield_20_year",
+            "type": "number",
+            "description": "Yield above inflation over 20 years, from bonds that rise with the retail prices index (RPI), % a year. From June 1996."
+          },
+          {
+            "name": "expected_inflation_5_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 5 years at which ordinary and inflation-linked bonds pay the same, % a year. From 1985."
+          },
+          {
+            "name": "expected_inflation_10_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 10 years at which ordinary and inflation-linked bonds pay the same, % a year. From 1985."
+          },
+          {
+            "name": "expected_inflation_20_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 20 years at which ordinary and inflation-linked bonds pay the same, % a year. From June 1996."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "UK government bond yields, average by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month. Finished months only."
+          },
+          {
+            "name": "yield_5_year",
+            "type": "number",
+            "description": "Yield on a 5-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From December 1993."
+          },
+          {
+            "name": "yield_10_year",
+            "type": "number",
+            "description": "Yield on a 10-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From November 1993."
+          },
+          {
+            "name": "yield_20_year",
+            "type": "number",
+            "description": "Yield on a 20-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From January 2000."
+          },
+          {
+            "name": "zero_coupon_yield_5_year",
+            "type": "number",
+            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1982."
+          },
+          {
+            "name": "zero_coupon_yield_10_year",
+            "type": "number",
+            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1982."
+          },
+          {
+            "name": "zero_coupon_yield_20_year",
+            "type": "number",
+            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1992."
+          },
+          {
+            "name": "real_yield_5_year",
+            "type": "number",
+            "description": "Yield above inflation over 5 years, from bonds that rise with the retail prices index (RPI), % a year, average of the month's working days. From 1985."
+          },
+          {
+            "name": "real_yield_10_year",
+            "type": "number",
+            "description": "Yield above inflation over 10 years, from bonds that rise with the retail prices index (RPI), % a year, average of the month's working days. From 1985."
+          },
+          {
+            "name": "real_yield_20_year",
+            "type": "number",
+            "description": "Yield above inflation over 20 years, from bonds that rise with the retail prices index (RPI), % a year, average of the month's working days. From June 1996."
+          },
+          {
+            "name": "expected_inflation_5_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 5 years at which ordinary and inflation-linked bonds pay the same, % a year, average of the month's working days. From 1985."
+          },
+          {
+            "name": "expected_inflation_10_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 10 years at which ordinary and inflation-linked bonds pay the same, % a year, average of the month's working days. From 1985."
+          },
+          {
+            "name": "expected_inflation_20_year",
+            "type": "number",
+            "description": "Average RPI inflation over the next 20 years at which ordinary and inflation-linked bonds pay the same, % a year, average of the month's working days. From June 1996."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ten-year",
+      "title": "The UK's 10-year borrowing cost reached 5.43% in October 2026, the highest since July 2007",
+      "description": "Yield on 10-year UK government bonds (gilts), % a year, every working day since November 1993.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day >= '1993-11-01'"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.yield_10_year) && datum.yield_10_year !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.yield_10_year)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Day",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "10-year yield, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-08-04'"
+              },
+              {
+                "calculate": "toNumber(datum.yield_10_year)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'August 2020: 0.12%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -12,
+              "dy": -2
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2026-10-08'"
+              },
+              {
+                "calculate": "toNumber(datum.yield_10_year)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'October 2026: 5.43%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": 0,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "real",
+      "title": "In 2021 investors accepted a loss of 3% a year after inflation to lend to the UK. In November 2026 they got 2% more than inflation",
+      "description": "Yield on 10-year inflation-linked UK government bonds, % a year above retail price inflation, every working day since 1985.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day >= '1985-01-01'"
+          }
+        ],
+        "layer": [
+          {
+            "data": {
+              "values": [
+                {
+                  "z": 0
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1.2
+            },
+            "encoding": {
+              "y": {
+                "field": "z",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.real_yield_10_year) && datum.real_yield_10_year !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.real_yield_10_year)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Day",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "10-year yield above inflation, %",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2021-12-07'"
+              },
+              {
+                "calculate": "toNumber(datum.real_yield_10_year)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'December 2021: −3.4%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -10,
+              "dy": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2026-11-17'"
+              },
+              {
+                "calculate": "toNumber(datum.real_yield_10_year)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'November 2026: 2.2%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Yield, % a year",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
