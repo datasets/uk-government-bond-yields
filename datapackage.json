@@ -66,32 +66,32 @@
           {
             "name": "yield_5_year",
             "type": "number",
-            "description": "Yield on a 5-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From December 1993."
+            "description": "Yield on a 5-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year. The figure closest to the one in the news. From December 1993."
           },
           {
             "name": "yield_10_year",
             "type": "number",
-            "description": "Yield on a 10-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From November 1993."
+            "description": "Yield on a 10-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year. The figure closest to the one in the news. From November 1993."
           },
           {
             "name": "yield_20_year",
             "type": "number",
-            "description": "Yield on a 20-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year. The figure closest to the one in the news. From January 2000."
+            "description": "Yield on a 20-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year. The figure closest to the one in the news. From January 2000."
           },
           {
             "name": "zero_coupon_yield_5_year",
             "type": "number",
-            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1982."
+            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1982."
           },
           {
             "name": "zero_coupon_yield_10_year",
             "type": "number",
-            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1982."
+            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1982."
           },
           {
             "name": "zero_coupon_yield_20_year",
             "type": "number",
-            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year. From 1992."
+            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1992."
           },
           {
             "name": "real_yield_5_year",
@@ -145,32 +145,32 @@
           {
             "name": "yield_5_year",
             "type": "number",
-            "description": "Yield on a 5-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From December 1993."
+            "description": "Yield on a 5-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From December 1993."
           },
           {
             "name": "yield_10_year",
             "type": "number",
-            "description": "Yield on a 10-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From November 1993."
+            "description": "Yield on a 10-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From November 1993."
           },
           {
             "name": "yield_20_year",
             "type": "number",
-            "description": "Yield on a 20-year UK government bond that pays yearly interest and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From January 2000."
+            "description": "Yield on a 20-year UK government bond that pays interest twice a year and trades at its face value (par yield), % a year, average of the month's working days. The figure closest to the one in the news. From January 2000."
           },
           {
             "name": "zero_coupon_yield_5_year",
             "type": "number",
-            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1982."
+            "description": "Yield on a 5-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1982."
           },
           {
             "name": "zero_coupon_yield_10_year",
             "type": "number",
-            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1982."
+            "description": "Yield on a 10-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1982."
           },
           {
             "name": "zero_coupon_yield_20_year",
             "type": "number",
-            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year, average of the month's working days. From 1992."
+            "description": "Yield on a 20-year UK government loan that pays everything at the end (zero-coupon yield), % a year, continuously compounded. From 1992."
           },
           {
             "name": "real_yield_5_year",
@@ -407,7 +407,7 @@
     },
     {
       "name": "real",
-      "title": "In 2021 investors accepted a loss of 3% a year after inflation to lend to the UK. In November 2026 they got 2% more than inflation",
+      "title": "In 2021 investors accepted a loss of 3% a year after retail price inflation to lend to the UK. In November 2026 they got 2% more than inflation",
       "description": "Yield on 10-year inflation-linked UK government bonds, % a year above retail price inflation, every working day since 1985.",
       "resources": [
         "daily"
@@ -588,7 +588,7 @@
               "color": "#111827",
               "align": "right",
               "dx": 0,
-              "dy": -12
+              "dy": -52
             },
             "encoding": {
               "x": {

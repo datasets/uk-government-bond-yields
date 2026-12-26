@@ -4,7 +4,7 @@ url: https://datahub.io/core/uk-government-bond-yields
 image: chart.png
 alt: Line chart of the 10-year UK government bond yield since 1993. It falls from 9 percent in 1994 to 0.12 percent in August 2020 and climbs to 5.43 percent in October 2026. Source, Bank of England.
 utm_campaign: uk_government_bond_yields
-factcheck: independent agent, 26 December 2026
+factcheck: independent agent, 27 December 2026
 ---
 
 # Promotion pack: uk-government-bond-yields

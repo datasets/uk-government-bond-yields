@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "archive" / "gilt-yields.csv.gz"
 live = "--offline" not in sys.argv
-BAD = {"1996-09-27", "2022-11-28"}   # the source has 0 for the first, and real yields far from both neighbours and from its own other two curves for the second
+# Days when the source is plainly wrong: real yields and expected inflation all 0, and nominal curves far from both neighbours.
+BAD = {"1996-09-27": ("real", "expected"), "2003-09-12": ("yield", "zero")}
 B = "Yield from British Government Securities, {} year {}"
 # column: (the Bank's series, its description, first day)
 COLS = {}
@@ -33,7 +34,7 @@ if live:
         page = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>", "", fetch(URL.format(",".join(s for s, _, _ in half))), flags=re.S))
         trs = re.findall(r"<tr[^>]*>(.*?)</tr>", page); plain = re.sub(r"<[^>]*>", " ", next((h for h in trs if "Yield from British" in h), ""))
         said = [(re.sub(r"\s+", " ", m[1]).strip(), m[2]) for m in re.finditer(r"(Yield from British.*?(?:Par Yield|Coupon))\s.*?(IUD\w{4})", plain)]
-        assert said == [(t, s) for s, t, _ in half], ("columns changed", said)
+        assert said == [(t, s) for s, t, _ in half] and not re.search(r"(?i)discontinu|replaced by|revised", plain), ("columns changed", said)
         for r in trs:
             c = re.findall(r"<td[^>]*>\s*(.*?)\s*</td>", r)
             if not c or not re.fullmatch(r"\d\d \w{3} \d\d", c[0]): continue
@@ -42,21 +43,28 @@ if live:
             table.setdefault(d.isoformat(), {}).update({s: "" if v == "n/a" else v for (s, _, _), v in zip(half, c[1:])})
         time.sleep(3)
     s = io.StringIO(); w = csv.DictWriter(s, ["date", *(x for x, _, _ in COLS.values())], lineterminator="\n", restval=""); w.writeheader(); w.writerows({"date": d, **table[d]} for d in sorted(table)); RAW.write_bytes(gzip.compress(s.getvalue().encode(), 9, mtime=0))
-raw = list(csv.DictReader(gzip.open(RAW, "rt"))); day = datetime.date.fromisoformat; rows, monthly = [], {}
+raw = list(csv.DictReader(gzip.open(RAW, "rt"))); day = datetime.date.fromisoformat; rows, monthly, seen, stale = [], {}, set(), 0
+KINDS = ("yield", "zero", "real", "expected")
 assert raw[0]["date"] == "1982-01-04" and len(raw) >= 11365 and all(1 <= (day(b["date"]) - day(a["date"])).days <= 6 for a, b in zip(raw, raw[1:])), ("days missing", len(raw), raw[0]["date"])
 if live: assert (datetime.date.today() - day(raw[-1]["date"])).days <= 24, ("source has stopped", raw[-1]["date"])
 for r in raw:
-    v = {"date": r["date"]}
+    v = {"date": r["date"]}; drop = set(BAD.get(r["date"], ()))
+    for k in KINDS:   # a whole curve that matches an earlier day to the fourth decimal is an old curve shown again
+        now = (k, *(r[s] for c, (s, _, _) in COLS.items() if c.startswith(k)))
+        if sum(map(bool, now)) > 2:
+            if now in seen: drop.add(k); stale += 1
+            seen.add(now)
     for c, (s, _, start) in COLS.items():
         x = r[s]
-        if r["date"] in BAD and ("real" in c or "expected" in c): x = ""
-        assert x or r["date"] < start or r["date"] in BAD, ("hole", c, r["date"])
+        assert x or r["date"] < start, ("hole", c, r["date"])
+        if c.startswith(tuple(drop)): x = ""
         assert not x or -6 < float(x) < 20, ("implausible", c, r)
         v[c] = f"{float(x):.4f}" if x else ""
-    gap = {k: abs(float(v[f"zero_coupon_yield_{k}_year"]) - float(v[f"real_yield_{k}_year"]) - float(v[f"expected_inflation_{k}_year"])) for k in (5, 10, 20) if v[f"real_yield_{k}_year"]}
-    assert all(g < .5 for g in gap.values()), ("the Bank's curves disagree", v["date"], gap)
-    assert not v["yield_10_year"] or abs(float(v["yield_10_year"]) - float(v["zero_coupon_yield_10_year"])) < .5, ("the two 10-year yields are far apart", v)
+    gap = {k: abs(float(v[f"zero_coupon_yield_{k}_year"]) - float(v[f"real_yield_{k}_year"]) - float(v[f"expected_inflation_{k}_year"])) for k in (5, 10, 20) if v[f"real_yield_{k}_year"] and v[f"zero_coupon_yield_{k}_year"]}
+    assert all(g < .3 for g in gap.values()), ("the Bank's curves disagree", v["date"], gap)
+    assert not v["yield_10_year"] or not v["zero_coupon_yield_10_year"] or abs(float(v["yield_10_year"]) - float(v["zero_coupon_yield_10_year"])) < .5, ("the two 10-year yields are far apart", v)
     rows.append(v)
+assert any(r["yield_10_year"] for r in rows[-4:]) and any(r["real_yield_10_year"] for r in rows[-4:]) and stale < 120, ("the source keeps showing old curves", stale)
 for a, b in zip(rows, rows[1:]):
     for c in list(COLS)[:6]: assert not a[c] or not b[c] or abs(float(a[c]) - float(b[c])) < 1.6, ("jump", c, a, b)
 for v in rows: monthly.setdefault(v["date"][:7] + "-01", []).append(v)
@@ -65,4 +73,4 @@ means = [{"month": m, **{c: (f"{sum(xs) / len(xs):.3f}" if (xs := [float(v[c]) f
 for name, rs in (("daily", rows), ("monthly", means)):
     with open(ROOT / "data" / f"{name}.csv", "w", newline="") as h:
         w = csv.DictWriter(h, list(rs[0]), lineterminator="\n"); w.writeheader(); w.writerows(rs)
-print(len(rows), "days to", rows[-1], "|", len(means), "months")
+print(len(rows), "days to", rows[-1]["date"], stale, "old curves left out", "|", len(means), "months")
