@@ -1,7 +1,7 @@
 {
   "name": "uk-government-bond-yields",
   "title": "UK Government Bond (Gilt) Yields, Daily",
-  "description": "The UK's 10-year borrowing cost reached 5.43% on 8 October 2026, the highest since July 2007. In August 2020 it was 0.12%. Gilt yields for 5, 10 and 20 years, yields above inflation and expected inflation, every working day since 1982.",
+  "description": "The UK's 10-year borrowing cost reached 5.43% on 8 October 2026, the highest since July 2007. In August 2020 it was 0.12%. Gilt yields for 5, 10 and 20 years, yields above inflation and expected inflation, every working day, the longest since 1982.",
   "keywords": [
     "gilt yields",
     "UK government bond yields",
