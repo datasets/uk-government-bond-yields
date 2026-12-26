@@ -3,7 +3,7 @@ The UK government's 10-year borrowing cost reached 5.43% on 8 October 2026, the 
 ## What stands out
 
 - **Borrowing got dearer all year.** The 10-year yield was 4.5% at the start of 2026, passed 5% at the end of April, for the first time since July 2008, and was 5% on 17 December.
-- **You can see the mini-budget of September 2022.** The 20-year yield went from 3.7% on 22 September to 4.7% on 27 September. The next day the Bank of England stepped in to buy bonds, and it fell by 0.66 points, the largest one-day move since 2000.
+- **You can see the mini-budget of September 2022.** The 20-year yield went from 3.7% on 22 September to 4.7% on 27 September. The next day the Bank of England stepped in to buy bonds, and it fell by 0.66 points, the largest one-day move since 2000, when this series starts.
 - **For a while the UK was paid to borrow.** The 5-year yield was below zero on 125 days, all in 2020 and 2021.
 - **Lenders earn more than inflation again.** The 10-year yield above inflation was −3.4% in December 2021 and 2.2% in November 2026.
 
